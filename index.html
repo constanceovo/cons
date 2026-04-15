@@ -1,0 +1,710 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chen Siying | Tiny University Diary</title>
+  <meta name="description" content="陈思颖的大学生活小日记：学习、活动、会议、风景、小猫和一首歌。">
+  <style>
+    :root {
+      --ink: #2b2419;
+      --pencil: #5b5143;
+      --faint: #8b7d67;
+      --paper: #fff8d9;
+      --paper-deep: #f8e8ad;
+      --note: #fffdf0;
+      --pink: #f8c8b4;
+      --green: #c9d9a8;
+      --blue: #bdd3dd;
+      --line: rgba(130, 102, 56, 0.22);
+      --shadow: 0 12px 30px rgba(82, 62, 34, 0.16);
+      --max: 1040px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 100% 34px,
+        radial-gradient(circle at top left, rgba(248, 200, 180, 0.55), transparent 320px),
+        linear-gradient(180deg, #fff1b8 0%, var(--paper) 280px, #fffaf0 100%);
+      font-family: "Bradley Hand", "Segoe Print", "Comic Sans MS", "Times New Roman", cursive;
+      font-size: 18px;
+      line-height: 1.62;
+    }
+
+    a {
+      color: #8b3f2d;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .page {
+      width: min(var(--max), calc(100% - 34px));
+      margin: 0 auto;
+    }
+
+    header {
+      padding: 26px 0 18px;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding: 12px 16px;
+      border: 2px solid rgba(91, 81, 67, 0.22);
+      border-radius: 8px;
+      background: rgba(255, 253, 240, 0.74);
+      box-shadow: var(--shadow);
+      transform: rotate(-0.35deg);
+    }
+
+    .site-name {
+      color: var(--ink);
+      font-size: 25px;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 12px;
+      font-size: 16px;
+    }
+
+    .nav-links a {
+      color: var(--pencil);
+      padding: 3px 6px;
+      border-radius: 6px;
+    }
+
+    .nav-links a:hover {
+      background: rgba(248, 200, 180, 0.45);
+      text-decoration: none;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 310px;
+      gap: 34px;
+      align-items: start;
+      padding: 44px 0 34px;
+    }
+
+    .hero-copy {
+      padding: 32px;
+      border: 2px solid rgba(91, 81, 67, 0.2);
+      border-radius: 8px;
+      background: rgba(255, 253, 240, 0.86);
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .hero-copy::before {
+      content: "";
+      position: absolute;
+      top: -13px;
+      left: 34px;
+      width: 118px;
+      height: 25px;
+      background: rgba(248, 200, 180, 0.68);
+      transform: rotate(-3deg);
+      border-radius: 3px;
+    }
+
+    h1 {
+      margin: 0 0 15px;
+      font-size: clamp(45px, 8vw, 84px);
+      line-height: 0.98;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      max-width: 690px;
+      margin: 0;
+      color: #4c4234;
+      font-size: 23px;
+      line-height: 1.5;
+    }
+
+    .cat-card {
+      padding: 13px 13px 18px;
+      border: 2px solid rgba(91, 81, 67, 0.18);
+      border-radius: 8px;
+      background: var(--note);
+      box-shadow: var(--shadow);
+      transform: rotate(1.5deg);
+    }
+
+    .cat-card img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 6px;
+      background: var(--paper-deep);
+    }
+
+    .caption {
+      margin-top: 10px;
+      color: var(--faint);
+      font-size: 16px;
+      text-align: center;
+    }
+
+    section {
+      margin: 26px 0;
+      padding: 28px;
+      border: 2px solid rgba(91, 81, 67, 0.18);
+      border-radius: 8px;
+      background: rgba(255, 253, 240, 0.76);
+      box-shadow: var(--shadow);
+    }
+
+    h2 {
+      margin: 0 0 18px;
+      font-size: 34px;
+      line-height: 1.16;
+      font-weight: 700;
+    }
+
+    h3 {
+      margin: 0 0 8px;
+      font-size: 24px;
+      line-height: 1.22;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    .intro {
+      max-width: 790px;
+      color: #4c4234;
+      font-size: 20px;
+    }
+
+    .music-section {
+      text-align: center;
+      background:
+        linear-gradient(135deg, rgba(248, 200, 180, 0.42), rgba(255, 253, 240, 0.85)),
+        rgba(255, 253, 240, 0.9);
+    }
+
+    .music-box {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 24px;
+      border: 2px dashed rgba(91, 81, 67, 0.34);
+      border-radius: 8px;
+      background: rgba(255, 250, 224, 0.9);
+    }
+
+    .song-title {
+      margin: 0 0 12px;
+      font-size: 31px;
+      font-weight: 700;
+    }
+
+    .song-note {
+      margin-bottom: 18px;
+      color: var(--pencil);
+      font-size: 18px;
+    }
+
+    .play-button {
+      min-width: 180px;
+      min-height: 46px;
+      border: 2px solid rgba(91, 81, 67, 0.32);
+      border-radius: 999px;
+      color: var(--ink);
+      background: var(--green);
+      cursor: pointer;
+      box-shadow: 0 5px 0 rgba(91, 81, 67, 0.18);
+    }
+
+    .play-button:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 rgba(91, 81, 67, 0.18);
+    }
+
+    .player-message {
+      min-height: 24px;
+      margin-top: 14px;
+      color: var(--faint);
+      font-size: 16px;
+    }
+
+    .tab-buttons,
+    .fragment-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .tab-button,
+    .fragment-button {
+      min-height: 38px;
+      padding: 7px 13px;
+      border: 2px solid rgba(91, 81, 67, 0.22);
+      border-radius: 999px;
+      color: #4a4031;
+      background: var(--note);
+      cursor: pointer;
+    }
+
+    .tab-button:hover,
+    .fragment-button:hover,
+    .tab-button.is-active,
+    .fragment-button.is-active {
+      background: var(--pink);
+      color: #532d25;
+    }
+
+    .tab-panel,
+    .fragment-panel {
+      display: none;
+    }
+
+    .tab-panel.is-active,
+    .fragment-panel.is-active {
+      display: block;
+    }
+
+    .daily-panel {
+      padding: 22px;
+      border: 2px dashed rgba(91, 81, 67, 0.24);
+      border-radius: 8px;
+      background: rgba(255, 250, 224, 0.78);
+    }
+
+    .daily-panel p,
+    .fragment-panel p {
+      color: #4c4234;
+      font-size: 19px;
+    }
+
+    .scribble-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    details.note {
+      padding: 18px;
+      border: 2px solid rgba(91, 81, 67, 0.18);
+      border-radius: 8px;
+      background: var(--note);
+      cursor: pointer;
+      transform: rotate(-0.5deg);
+    }
+
+    details.note:nth-child(2) {
+      background: #fef1dc;
+      transform: rotate(0.8deg);
+    }
+
+    details.note:nth-child(3) {
+      background: #eef3d5;
+      transform: rotate(-0.2deg);
+    }
+
+    details.note summary {
+      list-style: none;
+      font-size: 23px;
+      font-weight: 700;
+    }
+
+    details.note summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.note summary::after {
+      content: " +";
+      color: var(--faint);
+    }
+
+    details.note[open] summary::after {
+      content: " -";
+    }
+
+    details.note p {
+      margin-top: 10px;
+      color: #4c4234;
+      font-size: 18px;
+    }
+
+    .fragments {
+      display: grid;
+      grid-template-columns: 250px minmax(0, 1fr);
+      gap: 26px;
+      align-items: start;
+    }
+
+    .fragment-buttons {
+      display: grid;
+      margin-bottom: 0;
+    }
+
+    .fragment-button {
+      width: 100%;
+      border-radius: 8px;
+      text-align: left;
+      background: rgba(255, 253, 240, 0.88);
+    }
+
+    .fragment-panel {
+      min-height: 270px;
+      padding: 23px;
+      border: 2px dashed rgba(91, 81, 67, 0.24);
+      border-radius: 8px;
+      background: rgba(255, 250, 224, 0.78);
+    }
+
+    .small-list {
+      margin: 17px 0 0;
+      padding-left: 24px;
+      color: #4c4234;
+      font-size: 18px;
+    }
+
+    .small-list li + li {
+      margin-top: 6px;
+    }
+
+    .photos {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .photo-note {
+      padding: 12px 12px 18px;
+      border: 2px solid rgba(91, 81, 67, 0.18);
+      border-radius: 8px;
+      background: var(--note);
+      box-shadow: var(--shadow);
+    }
+
+    .photo-note:first-child {
+      transform: rotate(-1deg);
+    }
+
+    .photo-note:last-child {
+      transform: rotate(1deg);
+    }
+
+    .photo-note img {
+      width: 100%;
+      height: 330px;
+      object-fit: cover;
+      border-radius: 6px;
+      background: var(--paper-deep);
+    }
+
+    .contact {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 330px;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .contact-card {
+      padding: 18px 20px;
+      border: 2px dashed rgba(91, 81, 67, 0.24);
+      border-radius: 8px;
+      background: var(--note);
+    }
+
+    .contact-card p {
+      margin-bottom: 8px;
+      color: var(--faint);
+      font-size: 17px;
+    }
+
+    footer {
+      padding: 26px 0 44px;
+      color: var(--faint);
+      font-size: 16px;
+      text-align: center;
+    }
+
+    @media (max-width: 780px) {
+      .nav,
+      .hero,
+      .contact,
+      .fragments,
+      .photos {
+        display: grid;
+        grid-template-columns: 1fr;
+      }
+
+      .nav {
+        align-items: flex-start;
+      }
+
+      .nav-links {
+        justify-content: flex-start;
+      }
+
+      section,
+      .hero-copy {
+        padding: 22px;
+      }
+
+      .scribble-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .photo-note img {
+        height: 260px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <nav class="nav" aria-label="主导航">
+        <a class="site-name" href="#top">Chen Siying's messy little notebook</a>
+        <div class="nav-links">
+          <a href="#about">About</a>
+          <a href="#music">After 17</a>
+          <a href="#life">Life</a>
+          <a href="#fragments">Fragments</a>
+          <a href="#photos">Pictures</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <h1>tiny diary<br>of UIC days</h1>
+          <p class="subtitle">Some classes, some folders, some late-night sorting, a small cat, two views, and a song that feels like growing up but not too loudly.</p>
+        </div>
+        <figure class="cat-card">
+          <img src="pictures/IMG_1997.JPG" alt="A small cat for the diary page">
+          <figcaption class="caption">official emotional support cat</figcaption>
+        </figure>
+      </section>
+
+      <section id="about">
+        <h2>Dear diary,</h2>
+        <p class="intro">This page is not trying to be very serious. It is a soft little record of university life: learning English, running around campus, helping with activities, collecting documents, and occasionally staring at a folder wondering why there are eight versions of the same brochure.</p>
+      </section>
+
+      <section id="music" class="music-section">
+        <div class="music-box">
+          <p class="song-title">After 17 - Cheer Chen</p>
+          <p class="song-note">A song placed right in the middle, because some pages need background music.</p>
+          <button class="play-button" id="playAfter17" type="button">play / pause</button>
+          <p class="player-message" id="playerMessage">Put the audio file at <strong>music/after17.mp3</strong>, then click play.</p>
+          <audio id="after17Audio" preload="metadata" src="music/after17.mp3"></audio>
+        </div>
+      </section>
+
+      <section id="life">
+        <h2>Today's tabs</h2>
+        <div class="tab-buttons" role="tablist" aria-label="大学生活分类">
+          <button class="tab-button is-active" type="button" data-tab="study">study mode</button>
+          <button class="tab-button" type="button" data-tab="language">English brain</button>
+          <button class="tab-button" type="button" data-tab="activity">activity chaos</button>
+          <button class="tab-button" type="button" data-tab="conference">conference folder</button>
+        </div>
+        <div class="tab-panels">
+          <article class="tab-panel daily-panel is-active" id="study" role="tabpanel">
+            <h3>Study mode</h3>
+            <p>Course lists, timetables, DGS files, class screenshots, and all the tiny things that prove a semester really happened.</p>
+          </article>
+          <article class="tab-panel daily-panel" id="language" role="tabpanel">
+            <h3>English brain</h3>
+            <p>EAP, CET-6, IELTS, presentations, emails. Sometimes it is vocabulary. Sometimes it is courage with grammar attached.</p>
+          </article>
+          <article class="tab-panel daily-panel" id="activity" role="tabpanel">
+            <h3>Activity chaos</h3>
+            <p>Tea talks, student events, material preparation, messages, deadlines, and the mysterious moment when everything suddenly works out.</p>
+          </article>
+          <article class="tab-panel daily-panel" id="conference" role="tabpanel">
+            <h3>Conference folder</h3>
+            <p>Abstracts, programs, brochures, biographies, and meeting notes. Formal on the outside, many file names on the inside.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="notes">
+        <h2>Things I keep learning</h2>
+        <div class="scribble-grid">
+          <details class="note" open>
+            <summary>be organized</summary>
+            <p>Not because I am naturally organized, but because the files will win if I do not fight back.</p>
+          </details>
+          <details class="note">
+            <summary>write clearly</summary>
+            <p>A good sentence can save a group chat from becoming a detective game.</p>
+          </details>
+          <details class="note">
+            <summary>join things</summary>
+            <p>Activities are tiring, but they turn strangers, posters, schedules, and snacks into actual memories.</p>
+          </details>
+        </div>
+      </section>
+
+      <section id="fragments">
+        <h2>Life fragments</h2>
+        <div class="fragments">
+          <div class="fragment-buttons" role="tablist" aria-label="生活碎片">
+            <button class="fragment-button is-active" type="button" data-fragment="desk">desk full of files</button>
+            <button class="fragment-button" type="button" data-fragment="walk">walking around</button>
+            <button class="fragment-button" type="button" data-fragment="club">activity day</button>
+            <button class="fragment-button" type="button" data-fragment="late">late-night sorting</button>
+          </div>
+          <div>
+            <article class="fragment-panel is-active" id="desk">
+              <h3>desk full of files</h3>
+              <p>PDFs, screenshots, notes, slides, and folders with very serious names. University life is sometimes just file management wearing a backpack.</p>
+              <ul class="small-list">
+                <li>rename this file, please.</li>
+                <li>why is there a final-final-newest version?</li>
+                <li>still proud when the folder finally makes sense.</li>
+              </ul>
+            </article>
+            <article class="fragment-panel" id="walk">
+              <h3>walking around</h3>
+              <p>Between class, dorm, library, shuttle, and meeting rooms, the day becomes a map drawn by deadlines and weather.</p>
+              <ul class="small-list">
+                <li>arriving just on time counts as success.</li>
+                <li>campus view fixes 12% of the mood.</li>
+                <li>water bottle, charger, student card. hopefully.</li>
+              </ul>
+            </article>
+            <article class="fragment-panel" id="club">
+              <h3>activity day</h3>
+              <p>There is always a table, a poster, a group chat, a tiny emergency, and someone asking where the tape is.</p>
+              <ul class="small-list">
+                <li>people arrive, chaos becomes rhythm.</li>
+                <li>materials matter more than expected.</li>
+                <li>afterwards, everyone is tired but strangely happy.</li>
+              </ul>
+            </article>
+            <article class="fragment-panel" id="late">
+              <h3>late-night sorting</h3>
+              <p>The quiet part after everything ends: checking versions, saving drafts, and pretending tomorrow will be perfectly organized.</p>
+              <ul class="small-list">
+                <li>one more slide adjustment.</li>
+                <li>one more file moved into the correct folder.</li>
+                <li>one more promise to sleep earlier.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="photos">
+        <h2>Two views I saved</h2>
+        <div class="photos">
+          <figure class="photo-note">
+            <img src="pictures/22dfef1c8b7c846ba62eb9505507bf53.JPG" alt="A quiet landscape view by the water">
+            <figcaption class="caption">when the sky is doing its homework better than me</figcaption>
+          </figure>
+          <figure class="photo-note">
+            <img src="pictures/IMG_0927.JPG" alt="A landscape photo from university life">
+            <figcaption class="caption">another small view for the notebook</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="contact">
+          <div>
+            <h2>Contact</h2>
+            <p class="intro">For university projects, activity materials, conference documents, English learning, or just page-tweaking ideas.</p>
+          </div>
+          <div class="contact-card">
+            <p>Email</p>
+            <a href="mailto:chensiyingovo@gmail.com">chensiyingovo@gmail.com</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      © 2026 Chen Siying. written in pencil, probably with crumbs nearby.
+    </footer>
+  </div>
+
+  <script>
+    function activate(buttons, panels, keyName) {
+      buttons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const target = button.dataset[keyName];
+
+          buttons.forEach((item) => item.classList.remove("is-active"));
+          panels.forEach((panel) => panel.classList.remove("is-active"));
+
+          button.classList.add("is-active");
+          document.getElementById(target).classList.add("is-active");
+        });
+      });
+    }
+
+    activate(
+      document.querySelectorAll(".tab-button"),
+      document.querySelectorAll(".tab-panel"),
+      "tab"
+    );
+
+    activate(
+      document.querySelectorAll(".fragment-button"),
+      document.querySelectorAll(".fragment-panel"),
+      "fragment"
+    );
+
+    const audio = document.getElementById("after17Audio");
+    const playButton = document.getElementById("playAfter17");
+    const playerMessage = document.getElementById("playerMessage");
+
+    playButton.addEventListener("click", async () => {
+      if (audio.paused) {
+        try {
+          await audio.play();
+          playerMessage.textContent = "playing After 17";
+          playButton.textContent = "pause";
+        } catch (error) {
+          playerMessage.textContent = "I cannot find music/after17.mp3 yet. Put the song there and click again.";
+        }
+      } else {
+        audio.pause();
+        playerMessage.textContent = "paused";
+        playButton.textContent = "play";
+      }
+    });
+
+    audio.addEventListener("ended", () => {
+      playButton.textContent = "play again";
+      playerMessage.textContent = "song finished";
+    });
+  </script>
+</body>
+</html>
